@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Eletrônicos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 0; }
+        header { background: #222; padding: 20px; text-align: center; }
+        .container { padding: 20px; }
+        .produtos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .produto { background: #333; border-radius: 10px; padding: 15px; }
+        .produto img { max-width: 100%; border-radius: 5px; }
+        .preco { color: #0f0; font-size: 18px; margin-top: 10px; }
+        input[type="text"] { padding: 10px; width: 70%; border-radius: 5px; border: none; }
+        button { padding: 10px 15px; border: none; border-radius: 5px; background: #0f0; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Loja de Eletrônicos</h1>
+        <form method="get" action="/">
+            <input type="text" name="q" placeholder="Buscar produtos..." value="{{ query }}">
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
+    <div class="container">
+        <div class="produtos">
+            {% for p in produtos %}
+            <div class="produto">
+                <img src="{{ p.thumbnail }}" alt="{{ p.title }}">
+                <h3>{{ p.title }}</h3>
+                <p class="preco">R$ {{ "%.2f"|format(p.price) }}</p>
+                <a href="{{ p.permalink }}" target="_blank" style="color:#0af">Ver no Mercado Livre</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
